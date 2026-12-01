@@ -1,7 +1,6 @@
+public class InvalidAmountException extends Exception {
 
-public class InsufficientBalanceException extends Exception {
-
-    public InsufficientBalanceException(String message) {
+    public InvalidAmountException(String message) {
         super(message);
     }
 }
