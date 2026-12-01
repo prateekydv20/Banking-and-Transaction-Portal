@@ -1,1 +1,134 @@
-# Banking-and-Transaction-Portal
+Banking and Transaction Portal
+A console-based Java application that simulates basic banking
+operations. The project demonstrates object-oriented programming
+concepts, exception handling, and Java Collections through a menu-driven
+interface.
+Features
+- Create Savings Accounts
+- Create Current Accounts
+- Deposit money
+- Withdraw money
+- Transfer money between accounts
+- View an account's transaction history
+- View all created accounts
+- Validate user input and handle banking-related errors
+Account Rules
+Savings Account
+- Requires a minimum opening balance of ₹500.
+- Must maintain a minimum balance of ₹500 after a withdrawal.
+- Withdrawals that would take the balance below the minimum are
+  rejected.
+Current Account
+- Supports an overdraft limit of ₹5,000.
+- Withdrawals are allowed until the balance reaches -₹5,000.
+- A withdrawal that would exceed the overdraft limit is rejected.
+Transfers
+- Transfers require a valid positive amount and valid sender and
+  receiver accounts.
+- Transfers to the same account are not allowed.
+- A transfer is rejected if the sender does not have enough positive
+  balance for the transfer. The overdraft facility is not used for
+  transfers.
+- Successful transfers update both accounts and add transaction
+  records to both transaction histories.
+Object-Oriented Programming Concepts
+- Encapsulation: Account and transaction data is stored in classes
+  using private fields and controlled access through methods.
+- Abstraction: Account is an abstract class that defines common
+  account behaviour.
+- Inheritance: SavingsAccount and CurrentAccount extend
+  Account.
+- Polymorphism: The account subclasses override methods such as
+  getAccountType() and checkWithdrawalAllowed().
+- Method overriding: Each account type implements its own
+  withdrawal rule.
+Project Structure
+Keep all Java source files in the same project directory.
+  File                                  Purpose
+  Main.java                           Entry point of the application
+
+  BankingApplication.java             Displays the menu, accepts user
+input, and coordinates operations
+
+  Bank.java                           Creates, stores, retrieves, and
+lists accounts
+
+  Account.java                        Abstract base class containing
+common account data and operations
+
+  SavingsAccount.java                 Implements Savings Account rules
+
+  CurrentAccount.java                 Implements Current Account and
+overdraft rules
+
+  Transaction.java                    Represents an individual
+transaction
+
+  TransactionType.java                Defines deposit, withdrawal,
+transfer-in, and transfer-out
+transaction types
+
+  InvalidAmountException.java         Custom exception for invalid
+amounts and account creation input
+
+  InsufficientBalanceException.java   Custom exception for withdrawals or
+transfers that cannot be completed
+AccountNotFoundException.java       Custom exception for account
+numbers that cannot be found
+Requirements
+- Java Development Kit (JDK) installed
+- A terminal or command prompt, or a Java IDE such as VS Code
+How to Compile and Run
+1. Open a terminal in the directory containing the .java files.
+2. Compile all Java source files:
+   javac *.java
+3. If compilation completes without errors, run the application:
+   java Main
+Application Menu
+1. Create Savings Account
+2. Create Current Account
+3. Deposit Money
+4. Withdraw Money
+5. Transfer Money
+6. View Transaction History
+7. View All Accounts
+0. Exit
+Follow the prompts displayed in the terminal to use each feature.
+Collections Used
+- List<Account> backed by ArrayList stores the accounts managed by
+  the bank.
+- Each Account maintains a List<Transaction> backed by ArrayList
+  for its transaction history.
+- Bank.getAllAccounts() returns a new list containing the accounts,
+  rather than exposing the internal list directly.
+Exception Handling
+The application uses custom checked exceptions for common banking
+errors:
+- InvalidAmountException
+- InsufficientBalanceException
+- AccountNotFoundException
+It also handles invalid numeric menu and amount input using
+NumberFormatException.
+Testing Suggestions
+After compiling and starting the application, test the following:
+1. Create both a Savings Account and a Current Account.
+2. Try creating a Savings Account with an opening balance below ₹500.
+3. Deposit a valid amount.
+4. Test a Savings Account withdrawal that would leave less than ₹500.
+5. Test a Current Account withdrawal that uses the overdraft facility.
+6. Try withdrawing an amount that would take a Current Account below
+   -₹5,000.
+7. Try transferring more than the sender's available positive balance.
+8. View transaction history and all accounts.
+9. Enter an invalid account number and invalid menu input.
+Example overdraft test: create a Current Account with ₹7,000 and
+withdraw ₹12,000. The expected balance is -₹5,000. A further withdrawal
+of ₹1 should be rejected.
+Notes
+- Account numbers are generated by the application with SAV or CUR
+  prefixes.
+- Account and transaction data is maintained in memory while the
+  application is running. It is not saved to a database or file, so
+  the data is cleared when the application exits.
+- This is an academic demonstration project and is not connected to a
+  real banking system.
